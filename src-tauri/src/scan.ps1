@@ -1,8 +1,10 @@
 $o=@{}
 $al=@()
-$o.firewall=@(Get-NetFirewallProfile | Where-Object { -not $_.Enabled } | ForEach-Object { [string]$_.Name })
-$m=Get-MpComputerStatus
-$o.defender=@{ ok=[bool]$m; rt=[bool]$m.RealTimeProtectionEnabled; sigAge=[int]$m.AntivirusSignatureAge }
+$susPids=@()
+$Full=if($Full){$true}else{$false}
+$Quick=if($Quick){$true}else{$false}
+
+# --- fast checks: run every cycle, including quick mode ---
 $o.threats=@(Get-MpThreat | Where-Object { $_.IsActive } | ForEach-Object { @{ name=[string]$_.ThreatName; sev=[int]$_.SeverityID } })
 $bad='\\AppData\\Local\\Temp\\|\\Downloads\\|\\Users\\Public\\'
 $sus=@()
@@ -27,6 +29,60 @@ foreach($t in $o.threats){ $al+=@{ key="threat:$($t.name)"; sev='crit'; title="V
 foreach($p in $o.procs){ $al+=@{ key="proc:$($p.pid)"; sev='crit'; title="Suspicious program running: $($p.name)"; why=[string]$p.why } }
 foreach($x in $o.conn){ $al+=@{ key="conn:$($x.ip):$($x.port)"; sev='crit'; title='Your PC is talking to a suspicious server'; why="$($x.proc) is connected to $($x.ip) on port $($x.port)." } }
 foreach($x in $o.inbound){ $al+=@{ key="in:$($x.ip):$($x.port)"; sev='crit'; title='Someone from the internet is connected to your PC'; why="$($x.ip) is connected through port $($x.port)." } }
+
+# --- port scan detection (e.g. nmap), needs firewall drop logging enabled via the 'enablelog' fix ---
+$logFile="$env:systemroot\System32\LogFiles\Firewall\pfirewall.log"
+if(Test-Path $logFile){
+  try{
+    $cutoff=(Get-Date).AddSeconds(-12)
+    $lines=Get-Content $logFile -Tail 500 -ErrorAction SilentlyContinue
+    $hits=@{}
+    foreach($ln in $lines){
+      if($ln -notmatch '^\d{4}-\d{2}-\d{2}'){ continue }
+      $p=$ln -split '\s+'
+      if($p.Count -lt 8 -or $p[2] -ne 'DROP' -or $p[3] -ne 'TCP'){ continue }
+      $ts=$null
+      if(-not [DateTime]::TryParse("$($p[0]) $($p[1])",[ref]$ts)){ continue }
+      if($ts -lt $cutoff){ continue }
+      $src=$p[4]; $dport=$p[7]
+      if(-not $hits.ContainsKey($src)){ $hits[$src]=New-Object System.Collections.Generic.HashSet[string] }
+      [void]$hits[$src].Add($dport)
+    }
+    foreach($k in $hits.Keys){
+      if($hits[$k].Count -ge 8){
+        $al+=@{ key="net:scan:$k"; sev='crit'; title='Possible port scan from your Wi-Fi'; why="$k tried $($hits[$k].Count) different ports on your PC in the last few seconds. This usually means someone is scanning for open doors, for example with nmap." }
+      }
+    }
+  } catch {}
+}
+# --- break-in / brute-force login attempts, needs Logon auditing enabled via the 'enablelog' fix ---
+try{
+  $cutoff2=(Get-Date).AddSeconds(-30)
+  $events=Get-WinEvent -FilterHashtable @{LogName='Security';Id=4625;StartTime=$cutoff2} -MaxEvents 150 -ErrorAction SilentlyContinue
+  if($events){
+    $grp=$events | ForEach-Object {
+      $x=[xml]$_.ToXml()
+      ($x.Event.EventData.Data | Where-Object { $_.Name -eq 'IpAddress' }).'#text'
+    } | Where-Object { $_ -and $_ -ne '-' -and $_ -ne '127.0.0.1' } | Group-Object
+    foreach($g in $grp){
+      if($g.Count -ge 5){
+        $al+=@{ key="net:brute:$($g.Name)"; sev='crit'; title='Someone is trying to log in to this PC'; why="$($g.Name) failed to log in $($g.Count) times in the last 30 seconds. This looks like a break-in attempt." }
+      }
+    }
+  }
+} catch {}
+
+if($Quick){
+  $o.alerts=@($al)
+  $o | ConvertTo-Json -Depth 5 -Compress
+  return
+}
+
+# --- medium checks: skipped in quick mode ---
+$o.firewall=@(Get-NetFirewallProfile | Where-Object { -not $_.Enabled } | ForEach-Object { [string]$_.Name })
+$m=Get-MpComputerStatus
+$o.defender=@{ ok=[bool]$m; rt=[bool]$m.RealTimeProtectionEnabled; sigAge=[int]$m.AntivirusSignatureAge }
+
 if($Net){
   $o.net=$ni
   $cs=($ni.ssid -replace '[^\p{L}\p{N} _.:,\-]','')
@@ -48,6 +104,8 @@ if($Net){
   }
 }
 $o.alerts=@($al)
+
+# --- slow checks: only in full mode ---
 if($Full){
   $o.updates=[int](New-Object -ComObject Microsoft.Update.Session).CreateUpdateSearcher().Search("IsInstalled=0 and Type='Software'").Updates.Count
   $o.wifi=[string]$ni.auth
