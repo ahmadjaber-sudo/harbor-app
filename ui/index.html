@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#070B0A;--panel:#0E1715;--panel2:#121C1A;--ink:#D9F5EB;--mute:#5E8277;--line:#1C2E2A;--good:#1EE88A;--warn:#F0A93C;--bad:#FF4D5E;--tint:#102320;--btn:#1EE88A;--btnink:#031510;--glow:0 0 0 rgba(30,232,138,0);
+:root{--bg:#070B0A;--panel:#0E1715;--panel2:#121C1A;--ink:#D9F5EB;--mute:#5E8277;--line:#1C2E2A;--good:#1EE88A;--warn:#F0A93C;--bad:#FF4D5E;--tint:#102320;--btn:#1EE88A;--btnink:#031510;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:
@@ -21,10 +21,11 @@ nav{padding:28px 18px;display:flex;flex-direction:column;gap:6px;border-right:1p
 .brand{font-weight:800;font-size:20px;letter-spacing:.02em;margin:0 10px 4px;display:flex;align-items:center;gap:9px}
 .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--good);box-shadow:0 0 10px var(--good);animation:pl 2s infinite}
 .brand small{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--mute);font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-left:auto}
-nav button{all:unset;cursor:pointer;padding:11px 14px;border-radius:10px;font-weight:600;color:var(--mute);display:flex;justify-content:space-between;align-items:center;font-size:14px}
+nav button{all:unset;cursor:pointer;padding:11px 14px;border-radius:10px;font-weight:600;color:var(--mute);display:flex;justify-content:space-between;align-items:center;font-size:14px;gap:8px}
 nav button:hover{background:var(--panel2);color:var(--ink)}
 nav button[aria-current=true]{background:linear-gradient(90deg,rgba(30,232,138,.14),transparent);color:var(--ink);box-shadow:inset 2px 0 0 var(--good)}
 nav button:focus-visible,.fix:focus-visible,.ghost:focus-visible{outline:2px solid var(--good);outline-offset:2px}
+nav button svg{flex:none;opacity:.85}
 nav small{font-weight:700;font-size:10px;color:var(--mute);font-family:"JetBrains Mono",monospace;letter-spacing:.1em}
 main{padding:28px 28px 48px;min-width:0}
 .hero{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:22px;padding:32px;display:flex;gap:32px;align-items:center;flex-wrap:wrap;transition:box-shadow .6s}
@@ -38,22 +39,26 @@ main{padding:28px 28px 48px;min-width:0}
 .num{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
 .num b{font-family:"JetBrains Mono",monospace;font-size:54px;line-height:1;font-weight:700;letter-spacing:-.03em}
 .num span{font-size:12px;color:var(--mute);font-weight:700;font-family:"JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
-.hero h1{margin:0 0 8px;font-size:27px;letter-spacing:-.01em;line-height:1.15}
+.hero h1{margin:0 0 8px;font-size:27px;letter-spacing:-.01em;line-height:1.15;display:flex;align-items:center;gap:10px}
 .hero p{margin:0 0 16px;color:var(--mute);max-width:48ch}
-.ghost{all:unset;cursor:pointer;padding:10px 16px;border-radius:10px;border:1px solid var(--line);font-weight:700;color:var(--ink);font-size:13px}
+.ghost{all:unset;cursor:pointer;padding:10px 16px;border-radius:10px;border:1px solid var(--line);font-weight:700;color:var(--ink);font-size:13px;display:inline-flex;align-items:center;gap:7px}
 .ghost:hover{background:var(--panel2);border-color:var(--good)}
 .areas{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 24px}
-.area{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
-.area i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;background:var(--good);box-shadow:0 0 8px currentColor}
-.area strong{display:block;font-size:14px}.area span{font-size:12px;color:var(--mute);font-family:"JetBrains Mono",monospace}
-h2{font-size:15px;margin:22px 0 10px;color:var(--mute);font-family:"JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.area{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.area svg{flex:none;opacity:.9}
+.area i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:var(--good);box-shadow:0 0 8px currentColor}
+.area strong{display:flex;align-items:center;font-size:14px}.area span{font-size:12px;color:var(--mute);font-family:"JetBrains Mono",monospace}
+h2{font-size:15px;margin:22px 0 10px;color:var(--mute);font-family:"JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;font-weight:700;display:flex;align-items:center;gap:8px}
 .issue{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:10px;display:flex;gap:16px;align-items:center;border-left:4px solid var(--warn)}
 .issue.high{border-left-color:var(--bad)}.issue .t{flex:1;min-width:0}
 .issue h3{margin:0 0 2px;font-size:15px}.issue p{margin:0;color:var(--mute);font-size:13px}
 .issue.crit{border-left-color:var(--bad);background:linear-gradient(90deg,rgba(255,77,94,.09),var(--panel) 40%);box-shadow:0 0 22px -14px rgba(255,77,94,.9)}
 .issue.crit h3::before{content:"⚠ ";color:var(--bad)}
-.fix{all:unset;cursor:pointer;background:var(--btn);color:var(--btnink);padding:10px 18px;border-radius:10px;font-weight:800;white-space:nowrap;font-size:13px;letter-spacing:.02em}
-.issue.crit .fix{background:var(--bad);color:#2a0507}
+.btnrow{display:flex;gap:8px;flex:none;flex-wrap:wrap;justify-content:flex-end;max-width:260px}
+.fix{all:unset;cursor:pointer;background:var(--btn);color:var(--btnink);padding:10px 16px;border-radius:10px;font-weight:800;white-space:nowrap;font-size:13px;letter-spacing:.02em}
+.fix.secondary{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.fix.secondary:hover{border-color:var(--good)}
+.issue.crit .fix:not(.secondary){background:var(--bad);color:#2a0507}
 .fix:hover{filter:brightness(1.1)}
 .done{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px;text-align:center;color:var(--mute)}
 .done b{display:block;color:var(--good);font-size:17px;margin-bottom:4px}
@@ -70,7 +75,7 @@ dialog h3{margin:0 0 8px;font-size:19px}dialog p{margin:0 0 10px;color:var(--mut
 dialog ul{margin:0 0 18px;padding-left:18px}dialog .row{display:flex;gap:10px;justify-content:flex-end}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,120px);background:var(--btn);color:var(--btnink);padding:12px 18px;border-radius:12px;font-weight:700;transition:transform .35s;display:flex;gap:14px;align-items:center;font-size:13px}
 .toast.on{transform:translate(-50%,0)}.toast button{all:unset;cursor:pointer;text-decoration:underline}
-@media (max-width:760px){.app{grid-template-columns:1fr}nav{flex-direction:row;overflow-x:auto;padding:16px;border-right:0;border-bottom:1px solid var(--line)}.brand{display:none}nav small{display:none}.areas{grid-template-columns:1fr 1fr}main{padding:8px 16px 40px}.hero{padding:22px}.issue{flex-wrap:wrap}}
+@media (max-width:760px){.app{grid-template-columns:1fr}nav{flex-direction:row;overflow-x:auto;padding:16px;border-right:0;border-bottom:1px solid var(--line)}.brand{display:none}nav small{display:none}.areas{grid-template-columns:1fr 1fr}main{padding:8px 16px 40px}.hero{padding:22px}.issue{flex-wrap:wrap}.btnrow{max-width:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .live{font-size:12px;color:var(--mute);margin:-6px 0 14px;font-family:"JetBrains Mono",monospace;display:flex;align-items:center}
 .live:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--good);margin-right:8px;box-shadow:0 0 6px var(--good);animation:pl 2s infinite}
@@ -146,27 +151,38 @@ const $=id=>document.getElementById(id);
 const arr=x=>[].concat(x??[]);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const known=()=>JSON.parse(localStorage.getItem("known")||"null");
+/** A single action: fix:"" means no action (informational only). */
+const one=(fix,btn,steps)=>fix?[{fix,btn,steps}]:[];
 function build(d){
   const L=[];
-  arr(d.threats).forEach(t=>L.push({id:"t"+t.name,area:"Threats",sev:"crit",pts:25,title:"Virus found: "+esc(t.name),why:"Windows Defender says this threat is active on your PC.",steps:["Runs a quick scan","Defender removes or isolates what it finds"],fix:"scan",btn:"Clean it"}));
-  arr(d.procs).forEach(p=>L.push({id:"p"+p.pid,area:"Threats",sev:"crit",pts:20,title:"Suspicious program running: "+esc(p.name),why:esc(p.why)+".",steps:["Stops this program right now","Nothing else on your PC is touched"],fix:"kill:"+p.pid,btn:"Stop it"}));
-  arr(d.conn).forEach(c=>L.push({id:"c"+c.ip+c.port,area:"Threats",sev:"crit",pts:15,title:"Your PC is talking to a suspicious server",why:`${esc(c.proc)} is connected to ${esc(c.ip)} on port ${c.port}.`,steps:["Blocks all outgoing traffic to that address","Windows will ask for your permission"],fix:"block:"+c.ip,btn:"Block it"}));
-  arr(d.inbound).forEach(c=>L.push({id:"i"+c.ip+c.port,area:"Threats",sev:"crit",pts:20,title:"Someone from the internet is connected to your PC",why:`${esc(c.ip)} is connected through port ${c.port}, which is used for remote access.`,steps:["Blocks that address","Windows will ask for your permission"],fix:"block:"+c.ip,btn:"Block them"}));
+  arr(d.threats).forEach(t=>L.push({id:"t"+t.name,area:"Threats",sev:"crit",pts:25,title:"Virus found: "+esc(t.name),why:"Windows Defender says this threat is active on your PC.",btns:one("scan","Clean it",["Runs a quick scan","Defender removes or isolates what it finds"])}));
+  arr(d.procs).forEach(p=>L.push({id:"p"+p.pid,area:"Threats",sev:"crit",pts:20,title:"Suspicious program running: "+esc(p.name),why:esc(p.why)+".",btns:one("kill:"+p.pid,"Stop it",["Stops this program right now","Nothing else on your PC is touched"])}));
+  arr(d.conn).forEach(c=>L.push({id:"c"+c.ip+c.port,area:"Threats",sev:"crit",pts:15,title:"Your PC is talking to a suspicious server",why:`${esc(c.proc)} is connected to ${esc(c.ip)} on port ${c.port}.`,btns:one("block:"+c.ip,"Block it",["Blocks all outgoing traffic to that address","Windows will ask for your permission"])}));
+  arr(d.inbound).forEach(c=>L.push({id:"i"+c.ip+c.port,area:"Threats",sev:"crit",pts:20,title:"Someone from the internet is connected to your PC",why:`${esc(c.ip)} is connected through port ${c.port}, which is used for remote access.`,btns:one("block:"+c.ip,"Block them",["Blocks that address","Windows will ask for your permission"])}));
   arr(d.alerts).filter(a=>a.key.startsWith("net:")).forEach(a=>{
-    const crit=a.sev==="crit",ip=a.key.split(":")[2]||"",
-      fx=a.key.startsWith("net:arp")?{fix:"disconnect",btn:"Disconnect",steps:["Disconnects this PC from the Wi-Fi right now","Reconnect later, or use another network"]}
-        :(a.key.startsWith("net:scan:")||a.key.startsWith("net:brute:"))?{fix:"blockin:"+ip,btn:"Block them",steps:[`Blocks ${esc(ip)} from reaching or being reached by this PC`,"Windows will ask for your permission"]}
-        :a.key.startsWith("net:gwchg")||a.key.startsWith("net:dns")?{fix:"rehome",btn:"It's fine",steps:["Treats the current router as your normal one","Only do this if you changed or reset your router"]}
-        :{fix:"",btn:"",steps:[]};
-    L.push({id:a.key,area:"Network",sev:crit?"crit":a.sev==="high"?"high":"med",pts:crit?20:a.sev==="high"?10:5,title:esc(a.title),why:esc(a.why),...fx})});
-  if(S.net&&!S.home.gw)L.push({id:"sethome",area:"Network",sev:"med",pts:0,title:"Tell Harbor which Wi-Fi is your home",why:"So it can spot a changed router and warn you on public Wi-Fi.",steps:["Remembers the Wi-Fi you are on now as your home network","Only do this while connected to your home Wi-Fi"],fix:"rehome",btn:"Use this Wi-Fi"});
-  if(arr(d.firewall).length)L.push({id:"fw",area:"Device",sev:"high",pts:14,title:"Your firewall is off",why:"Strangers on public Wi-Fi could reach your PC.",steps:["Turns on Windows Firewall for all networks","Your apps keep working as usual"],fix:"firewall",btn:"Fix it"});
-  if(d.defender&&d.defender.ok&&!d.defender.rt)L.push({id:"rt",area:"Device",sev:"high",pts:14,title:"Virus protection is switched off",why:"Nothing is watching for viruses right now.",steps:["Turns real-time protection back on"],fix:"defender",btn:"Fix it"});
-  if(d.defender&&d.defender.sigAge>7)L.push({id:"sig",area:"Device",sev:"med",pts:6,title:"Virus definitions are out of date",why:`They are ${d.defender.sigAge} days old, so new viruses can slip through.`,steps:["Downloads the latest definitions"],fix:"sigs",btn:"Update"});
-  if(d.updates>0)L.push({id:"upd",area:"Device",sev:"med",pts:9,title:`${d.updates} Windows update${d.updates>1?"s":""} waiting`,why:"Updates close holes that attackers actively use.",steps:["Opens Windows Update for you"],fix:"updates",btn:"Open"});
-  if(d.wifi&&(/open|wep/i.test(d.wifi)||d.wifi==="WPA-Personal")&&!arr(d.alerts).some(a=>a.key.startsWith("net:open")))L.push({id:"wifi",area:"Network",sev:"high",pts:11,title:"Your Wi-Fi uses a weak lock",why:`It is set to "${esc(d.wifi)}". Change it to WPA2 or WPA3 on your router page.`,steps:[],fix:"",btn:""});
+    const crit=a.sev==="crit",ip=a.key.split(":")[2]||"";
+    let btns;
+    if(a.key.startsWith("net:arp")){
+      btns=one("disconnect","Disconnect",["Disconnects this PC from the Wi-Fi right now","Reconnect later, or use another network"]);
+    }else if(a.key.startsWith("net:scan:")||a.key.startsWith("net:brute:")){
+      btns=one("blockin:"+ip,"Block them",[`Blocks ${esc(ip)} from reaching or being reached by this PC`,"Windows will ask for your permission"]);
+    }else if(a.key.startsWith("net:gwchg")||a.key.startsWith("net:dns")){
+      btns=one("rehome","It's fine",["Treats the current router as your normal one","Only do this if you changed or reset your router"]);
+    }else{ btns=[]; }
+    L.push({id:a.key,area:"Network",sev:crit?"crit":a.sev==="high"?"high":"med",pts:crit?20:a.sev==="high"?10:5,title:esc(a.title),why:esc(a.why),btns})});
+  if(S.net&&!S.home.gw)L.push({id:"sethome",area:"Network",sev:"med",pts:0,title:"Tell Harbor which Wi-Fi is your home",why:"So it can spot a changed router and warn you on public Wi-Fi.",btns:one("rehome","Use this Wi-Fi",["Remembers the Wi-Fi you are on now as your home network","Only do this while connected to your home Wi-Fi"])});
+  if(arr(d.firewall).length)L.push({id:"fw",area:"Device",sev:"high",pts:14,title:"Your firewall is off",why:"Strangers on public Wi-Fi could reach your PC.",btns:one("firewall","Fix it",["Turns on Windows Firewall for all networks","Your apps keep working as usual"])});
+  if(d.defender&&d.defender.ok&&!d.defender.rt)L.push({id:"rt",area:"Device",sev:"high",pts:14,title:"Virus protection is switched off",why:"Nothing is watching for viruses right now.",btns:one("defender","Fix it",["Turns real-time protection back on"])});
+  if(d.defender&&d.defender.sigAge>7)L.push({id:"sig",area:"Device",sev:"med",pts:6,title:"Virus definitions are out of date",why:`They are ${d.defender.sigAge} days old, so new viruses can slip through.`,btns:one("sigs","Update",["Downloads the latest definitions"])});
+  if(d.updates>0)L.push({id:"upd",area:"Device",sev:"med",pts:9,title:`${d.updates} Windows update${d.updates>1?"s":""} waiting`,why:"Updates close holes that attackers actively use.",btns:one("updates","Open",["Opens Windows Update for you"])});
+  if(d.wifi&&(/open|wep/i.test(d.wifi)||d.wifi==="WPA-Personal")&&!arr(d.alerts).some(a=>a.key.startsWith("net:open")))L.push({id:"wifi",area:"Network",sev:"high",pts:11,title:"Your Wi-Fi uses a weak lock",why:`It is set to "${esc(d.wifi)}". Change it to WPA2 or WPA3 on your router page.`,btns:[]});
   if(d.devices){let k=known();const now=d.devices.map(x=>x.mac);if(!k){localStorage.setItem("known",JSON.stringify(now));k=now}
-    d.devices.filter(x=>!k.includes(x.mac)).forEach(x=>L.push({id:"d"+x.mac,area:"Network",sev:"med",pts:7,title:"New device on your Wi-Fi",why:`A device at ${esc(x.ip)} joined and you have not approved it.`,steps:["Marks it as yours so we stop warning you","Not yours? Change your Wi-Fi password"],fix:"known:"+x.mac,btn:"It's mine"}))}
+    d.devices.filter(x=>!k.includes(x.mac)).forEach(x=>L.push({id:"d"+x.mac,area:"Network",sev:"med",pts:7,title:"New device on your Wi-Fi",why:`A device at ${esc(x.ip)} joined and you have not approved it.`,
+      btns:[
+        {fix:"known:"+x.mac,btn:"It's mine",steps:["Saves it so Harbor stops warning you about this device"]},
+        {fix:"blockin:"+x.ip,btn:"Block it",steps:[`Blocks ${esc(x.ip)} from reaching or being reached by this PC`,"Windows will ask for your permission","If it gets a new address later, add a new block for that one too"]},
+        {fix:"router:"+(data.net&&data.net.gw||""),btn:"Open router",steps:["Opens your router's admin page in your browser","From there you can kick or block it for the whole Wi-Fi, if your router supports it"]}
+      ]}))}
   return L;
 }
 const score=()=>Math.max(0,100-issues.reduce((a,i)=>a+i.pts,0));
@@ -198,8 +214,12 @@ function render(){
   const cnt=a=>issues.filter(i=>i.area===a).length,card=(t,c,bad)=>`<div class="area"><strong><i style="background:${bad?"var(--bad)":c?"var(--warn)":"var(--good)"}"></i>${t}</strong><span>${c?c+" to look at":"All good"}</span></div>`;
   $("areas").innerHTML=card("Live threats",cnt("Threats"),cnt("Threats"))+card("My PC",cnt("Device"))+card("Home Wi-Fi",cnt("Network"),issues.some(i=>i.area==="Network"&&i.sev==="crit"))+`<div class="area"><strong><i style="background:var(--line)"></i>Accounts</strong><span>Coming soon</span></div>`;
   const list=issues.filter(i=>filter==="all"||i.area===filter).sort((a,b)=>(b.sev==="crit")-(a.sev==="crit"));
-  $("list").innerHTML=list.length?list.map(i=>`<div class="issue ${i.sev}"><div class="t"><h3>${i.title}</h3><p>${i.why}</p></div>${i.fix?`<button class="fix" data-id="${esc(i.id)}">${i.btn}</button>`:""}</div>`).join(""):`<div class="done"><b>All clear</b>Nothing to fix here right now.</div>`;
-  document.querySelectorAll(".fix[data-id]").forEach(b=>b.onclick=()=>{cur=issues.find(i=>i.id===b.dataset.id);$("dT").textContent=cur.title.replace(/&amp;/g,"&");$("dP").textContent="Here is exactly what will change:";$("dL").innerHTML=cur.steps.map(x=>`<li>${x}</li>`).join("");$("yes").textContent=cur.btn;$("dlg").showModal()});
+  $("list").innerHTML=list.length?list.map(i=>`<div class="issue ${i.sev}"><div class="t"><h3>${i.title}</h3><p>${i.why}</p></div><div class="btnrow">${i.btns.map((b,idx)=>`<button class="fix${idx>0?" secondary":""}" data-id="${esc(i.id)}" data-idx="${idx}">${esc(b.btn)}</button>`).join("")}</div></div>`).join(""):`<div class="done"><b>All clear</b>Nothing to fix here right now.</div>`;
+  document.querySelectorAll(".fix[data-id]").forEach(b=>b.onclick=()=>{
+    const iss=issues.find(x=>x.id===b.dataset.id);const bt=iss.btns[+b.dataset.idx];
+    cur={...iss,...bt};
+    $("dT").textContent=cur.title.replace(/&amp;/g,"&");$("dP").textContent="Here is exactly what will change:";$("dL").innerHTML=cur.steps.map(x=>`<li>${x}</li>`).join("");$("yes").textContent=cur.btn;$("dlg").showModal()
+  });
   logFeed();
 }
 function toast(m,keep){$("tMsg").textContent=m;$("toast").classList.add("on");clearTimeout(window.tt);if(!keep)window.tt=setTimeout(()=>$("toast").classList.remove("on"),4000)}
@@ -210,6 +230,7 @@ async function saveS(){await inv("save_settings",{json:JSON.stringify(S)})}
 async function rehome(){const n=JSON.parse(await inv("network_info"));if(!n.gw)throw "Not connected to a network";S.home={ssid:n.ssid||"",gw:n.gw,mac:n.mac||"",dns:n.dns||""};await saveS()}
 $("yes").onclick=async()=>{$("dlg").close();const i=cur;
   try{
+    if(!i.fix){ return }
     if(i.fix.startsWith("known:")){const k=known()||[];k.push(i.fix.slice(6));localStorage.setItem("known",JSON.stringify(k));issues=build(data);render();return toast("Saved as your device")}
     toast("Working on it…",true);
     if(i.fix==="rehome"){await rehome()}else{await inv("fix",{id:i.fix})}

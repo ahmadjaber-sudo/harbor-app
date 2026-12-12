@@ -12,6 +12,7 @@ use tauri_plugin_notification::NotificationExt as _;
 const NO_WINDOW: u32 = 0x08000000;
 const NETINFO: &str = include_str!("netinfo.ps1");
 const SCAN: &str = include_str!("scan.ps1");
+const ENABLELOG: &str = include_str!("enablelog.ps1");
 
 struct Store(Mutex<Value>, PathBuf);
 /// Running picture of the PC, built up from quick (3s), light (20s) and full (15min) scans.
@@ -20,7 +21,7 @@ struct Store(Mutex<Value>, PathBuf);
 struct ScanState(Mutex<Value>);
 
 fn defaults() -> Value {
-    json!({"done":false,"net":true,"notify":true,"autostart":true,"push":false,"topic":"","home":{}})
+    json!({"done":false,"net":true,"notify":true,"autostart":true,"push":false,"topic":"","home":{},"scanlog":false})
 }
 
 /// Keeps only letters, digits and a few safe symbols, so values can never break out of a PowerShell string.
@@ -109,8 +110,8 @@ fn show(app: &AppHandle) {
 }
 
 /// Background watcher: keeps running even when the window is closed (the app lives in the tray).
-/// Quick checks (active threats, suspicious programs, suspicious connections) run every 3
-/// seconds, like a real-time listener. Slower checks run less often since they change rarely.
+/// Quick checks (active threats, suspicious programs, suspicious connections, scan/brute-force
+/// signatures) run every 3 seconds, like a real-time listener. Slower checks run less often.
 fn monitor(app: AppHandle) {
     let mut seen: HashSet<String> = HashSet::new();
     let mut tick: u64 = 0;
@@ -194,13 +195,11 @@ async fn fix(id: String) -> Result<String, String> {
         "scan" => ("Start-MpScan -ScanType QuickScan".into(), false),
         "updates" => ("Start-Process ms-settings:windowsupdate".into(), false),
         "disconnect" => ("netsh wlan disconnect".into(), false),
-        "enablelog" => (
-            "netsh advfirewall set allprofiles logging droppedconnections enable; \
-             netsh advfirewall set allprofiles logging maxfilesize 4096; \
-             auditpol /set /subcategory:\"Logon\" /success:enable /failure:enable"
-                .into(),
-            true,
-        ),
+        "enablelog" => (ENABLELOG.to_string(), true),
+        s if s.starts_with("router:") => {
+            let ip: std::net::IpAddr = s[7..].parse().map_err(|_| "bad ip".to_string())?;
+            (format!("Start-Process 'http://{}'", ip), false)
+        }
         s if s.starts_with("kill:") => {
             let pid: u32 = s[5..].parse().map_err(|_| "bad pid".to_string())?;
             if pid <= 4 { return Err("protected process".into()); }

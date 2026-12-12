@@ -4,7 +4,7 @@ $susPids=@()
 $Full=if($Full){$true}else{$false}
 $Quick=if($Quick){$true}else{$false}
 
-# --- fast checks: run every cycle, including quick mode ---
+# --- fast checks: run every cycle, including quick mode (every ~3s) ---
 $o.threats=@(Get-MpThreat | Where-Object { $_.IsActive } | ForEach-Object { @{ name=[string]$_.ThreatName; sev=[int]$_.SeverityID } })
 $bad='\\AppData\\Local\\Temp\\|\\Downloads\\|\\Users\\Public\\'
 $sus=@()
