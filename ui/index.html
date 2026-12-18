@@ -21,11 +21,14 @@ nav{padding:28px 18px;display:flex;flex-direction:column;gap:6px;border-right:1p
 .brand{font-weight:800;font-size:20px;letter-spacing:.02em;margin:0 10px 4px;display:flex;align-items:center;gap:9px}
 .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--good);box-shadow:0 0 10px var(--good);animation:pl 2s infinite}
 .brand small{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--mute);font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-left:auto}
-nav button{all:unset;cursor:pointer;padding:11px 14px;border-radius:10px;font-weight:600;color:var(--mute);display:flex;justify-content:space-between;align-items:center;font-size:14px;gap:8px}
+nav button{all:unset;cursor:pointer;padding:11px 14px;border-radius:10px;font-weight:600;color:var(--mute);display:flex;align-items:center;font-size:14px;gap:10px}
 nav button:hover{background:var(--panel2);color:var(--ink)}
 nav button[aria-current=true]{background:linear-gradient(90deg,rgba(30,232,138,.14),transparent);color:var(--ink);box-shadow:inset 2px 0 0 var(--good)}
 nav button:focus-visible,.fix:focus-visible,.ghost:focus-visible{outline:2px solid var(--good);outline-offset:2px}
-nav button svg{flex:none;opacity:.85}
+nav button .ic{flex:none;opacity:.85;width:16px;height:16px}
+nav button .cnt{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:11px;background:var(--panel2);color:var(--mute);border-radius:999px;padding:2px 7px;min-width:18px;text-align:center}
+nav button[aria-current=true] .cnt{color:var(--ink)}
+nav button .cnt.bad{background:rgba(255,77,94,.18);color:var(--bad)}
 nav small{font-weight:700;font-size:10px;color:var(--mute);font-family:"JetBrains Mono",monospace;letter-spacing:.1em}
 main{padding:28px 28px 48px;min-width:0}
 .hero{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:22px;padding:32px;display:flex;gap:32px;align-items:center;flex-wrap:wrap;transition:box-shadow .6s}
@@ -40,26 +43,48 @@ main{padding:28px 28px 48px;min-width:0}
 .num b{font-family:"JetBrains Mono",monospace;font-size:54px;line-height:1;font-weight:700;letter-spacing:-.03em}
 .num span{font-size:12px;color:var(--mute);font-weight:700;font-family:"JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
 .hero h1{margin:0 0 8px;font-size:27px;letter-spacing:-.01em;line-height:1.15;display:flex;align-items:center;gap:10px}
-.hero p{margin:0 0 16px;color:var(--mute);max-width:48ch}
+.hero p{margin:0 0 14px;color:var(--mute);max-width:48ch}
 .ghost{all:unset;cursor:pointer;padding:10px 16px;border-radius:10px;border:1px solid var(--line);font-weight:700;color:var(--ink);font-size:13px;display:inline-flex;align-items:center;gap:7px}
 .ghost:hover{background:var(--panel2);border-color:var(--good)}
 .areas{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 24px}
-.area{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.area{all:unset;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px;transition:border-color .15s}
+.area:hover{border-color:var(--good)}
 .area svg{flex:none;opacity:.9}
 .area i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:var(--good);box-shadow:0 0 8px currentColor}
 .area strong{display:flex;align-items:center;font-size:14px}.area span{font-size:12px;color:var(--mute);font-family:"JetBrains Mono",monospace}
 h2{font-size:15px;margin:22px 0 10px;color:var(--mute);font-family:"JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;font-weight:700;display:flex;align-items:center;gap:8px}
-.issue{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:10px;display:flex;gap:16px;align-items:center;border-left:4px solid var(--warn)}
-.issue.high{border-left-color:var(--bad)}.issue .t{flex:1;min-width:0}
+.issue{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:10px;border-left:4px solid var(--warn)}
+.issue.high{border-left-color:var(--bad)}
+.issue .row1{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.issue .t{flex:1;min-width:200px}
 .issue h3{margin:0 0 2px;font-size:15px}.issue p{margin:0;color:var(--mute);font-size:13px}
 .issue.crit{border-left-color:var(--bad);background:linear-gradient(90deg,rgba(255,77,94,.09),var(--panel) 40%);box-shadow:0 0 22px -14px rgba(255,77,94,.9)}
 .issue.crit h3::before{content:"⚠ ";color:var(--bad)}
-.btnrow{display:flex;gap:8px;flex:none;flex-wrap:wrap;justify-content:flex-end;max-width:260px}
+.btnrow{display:flex;gap:8px;flex:none;flex-wrap:wrap;justify-content:flex-end;max-width:280px}
 .fix{all:unset;cursor:pointer;background:var(--btn);color:var(--btnink);padding:10px 16px;border-radius:10px;font-weight:800;white-space:nowrap;font-size:13px;letter-spacing:.02em}
 .fix.secondary{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .fix.secondary:hover{border-color:var(--good)}
 .issue.crit .fix:not(.secondary){background:var(--bad);color:#2a0507}
 .fix:hover{filter:brightness(1.1)}
+.inv{all:unset;cursor:pointer;color:var(--good);font-size:11px;font-weight:700;font-family:"JetBrains Mono",monospace;letter-spacing:.06em;margin-top:12px;display:inline-flex;align-items:center;gap:6px;text-transform:uppercase}
+.inv:hover{text-decoration:underline}
+.inv .car{transition:transform .2s;display:inline-block}
+.issue[data-open=true] .inv .car{transform:rotate(90deg)}
+.panel{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.panel[hidden]{display:none}
+.story{font-size:13px;color:var(--ink);opacity:.92;margin-bottom:12px;line-height:1.6}
+.story b{color:var(--good)}
+.chain{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chain .box{background:var(--tint);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-family:"JetBrains Mono",monospace;font-size:12px}
+.chain .arrow{color:var(--mute);font-weight:700}
+.tech{margin-bottom:10px}
+.tech summary{cursor:pointer;font-size:11px;color:var(--mute);font-weight:700;margin-bottom:8px;font-family:"JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;list-style:none}
+.tech summary::-webkit-details-marker{display:none}
+.tech summary::before{content:"▸ ";color:var(--good)}
+.tech[open] summary::before{content:"▾ "}
+.evid{background:var(--tint);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:"JetBrains Mono",monospace;font-size:12px;line-height:1.75;color:var(--mute);word-break:break-word}
+.tl{font-size:11px;color:var(--mute);font-family:"JetBrains Mono",monospace;margin:4px 0 12px;letter-spacing:.02em}
+.trustrow{display:flex;justify-content:flex-end}
 .done{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px;text-align:center;color:var(--mute)}
 .done b{display:block;color:var(--good);font-size:17px;margin-bottom:4px}
 .feed{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:6px 0;max-height:240px;overflow-y:auto}
@@ -75,11 +100,12 @@ dialog h3{margin:0 0 8px;font-size:19px}dialog p{margin:0 0 10px;color:var(--mut
 dialog ul{margin:0 0 18px;padding-left:18px}dialog .row{display:flex;gap:10px;justify-content:flex-end}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,120px);background:var(--btn);color:var(--btnink);padding:12px 18px;border-radius:12px;font-weight:700;transition:transform .35s;display:flex;gap:14px;align-items:center;font-size:13px}
 .toast.on{transform:translate(-50%,0)}.toast button{all:unset;cursor:pointer;text-decoration:underline}
-@media (max-width:760px){.app{grid-template-columns:1fr}nav{flex-direction:row;overflow-x:auto;padding:16px;border-right:0;border-bottom:1px solid var(--line)}.brand{display:none}nav small{display:none}.areas{grid-template-columns:1fr 1fr}main{padding:8px 16px 40px}.hero{padding:22px}.issue{flex-wrap:wrap}.btnrow{max-width:none}}
+@media (max-width:760px){.app{grid-template-columns:1fr}nav{flex-direction:row;overflow-x:auto;padding:16px;border-right:0;border-bottom:1px solid var(--line)}.brand{display:none}nav small{display:none}nav button .cnt{display:none}.areas{grid-template-columns:1fr 1fr}main{padding:8px 16px 40px}.hero{padding:22px}.issue .row1{flex-wrap:wrap}.btnrow{max-width:none;justify-content:flex-start}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.live{font-size:12px;color:var(--mute);margin:-6px 0 14px;font-family:"JetBrains Mono",monospace;display:flex;align-items:center}
+.live{font-size:12px;color:var(--mute);margin:-6px 0 2px;font-family:"JetBrains Mono",monospace;display:flex;align-items:center}
 .live:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--good);margin-right:8px;box-shadow:0 0 6px var(--good);animation:pl 2s infinite}
 @keyframes pl{50%{opacity:.25}}
+.spark{display:block;margin:4px 0 14px;opacity:.9}
 #undo{display:none}
 #set{max-width:540px;max-height:90vh;overflow:auto}
 .opt{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
@@ -93,13 +119,13 @@ dialog ul{margin:0 0 18px;padding-left:18px}dialog .row{display:flex;gap:10px;ju
 <div class="app">
 <nav aria-label="Sections">
   <div class="brand"><span class="dot"></span>Harbor<small>SOC</small></div>
-  <button data-f="all" aria-current="true">Overview</button>
-  <button data-f="Threats">Live threats</button>
-  <button data-f="Device">My PC</button>
-  <button data-f="Network">Home Wi-Fi</button>
-  <button data-f="Accounts">Accounts</button>
-  <button id="openSet">Settings</button>
-  <button disabled style="opacity:.55;cursor:default">Phishing <small>soon</small></button>
+  <button data-f="all" aria-current="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Overview<span class="cnt" id="cntall">0</span></button>
+  <button data-f="Threats"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg>Live threats<span class="cnt" id="cntThreats">0</span></button>
+  <button data-f="Device"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>My PC<span class="cnt" id="cntDevice">0</span></button>
+  <button data-f="Network"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12a7 7 0 0114 0M8 15a4 4 0 018 0"/><circle cx="12" cy="18" r="1.4" fill="currentColor" stroke="none"/></svg>Home Wi-Fi<span class="cnt" id="cntNetwork">0</span></button>
+  <button data-f="Accounts"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c1.5-4 4-5.5 7-5.5s5.5 1.5 7 5.5"/></svg>Accounts</button>
+  <button id="openSet"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.9 2.9l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5V19a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1-1.6 1.7 1.7 0 00-1.9.3l-.1.1a2 2 0 11-2.9-2.9l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.6-1 1.7 1.7 0 00-.3-1.9l-.1-.1a2 2 0 112.9-2.9l.1.1a1.7 1.7 0 001.9.3h.1a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1c0 .6.4 1.2 1 1.5h.1a1.7 1.7 0 001.9-.3l.1-.1a2 2 0 112.9 2.9l-.1.1a1.7 1.7 0 00-.3 1.9v.1c.3.6.9 1 1.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>Settings</button>
+  <button disabled style="opacity:.55;cursor:default"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7l9 6 9-6M3 7v10h18V7M3 7l9-4 9 4"/></svg>Phishing <small>soon</small></button>
 </nav>
 <main>
   <section class="hero" id="hero" aria-live="polite">
@@ -112,13 +138,14 @@ dialog ul{margin:0 0 18px;padding-left:18px}dialog .row{display:flex;gap:10px;ju
       <h1 id="headline"></h1>
       <p id="sub"></p>
       <div class="live" id="live"></div>
-      <button class="ghost" id="rescan">Scan again</button>
+      <span class="spark" id="spark"></span>
+      <button class="ghost" id="rescan"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M3 12a9 9 0 1 1 2.6 6.4M3 12V6m0 6h6"/></svg>Scan again</button>
     </div>
   </section>
   <div class="areas" id="areas"></div>
   <h2 id="listTitle">What to fix</h2>
   <div id="list"></div>
-  <h2>Threat feed</h2>
+  <h2>Activity timeline</h2>
   <div class="feed" id="feed"></div>
 </main>
 </div>
@@ -151,25 +178,31 @@ const $=id=>document.getElementById(id);
 const arr=x=>[].concat(x??[]);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const known=()=>JSON.parse(localStorage.getItem("known")||"null");
+const trustList=()=>JSON.parse(localStorage.getItem("trusted")||"[]");
+const isTrusted=k=>trustList().includes(k);
+function addTrust(k){const l=trustList();if(!l.includes(k)){l.push(k);localStorage.setItem("trusted",JSON.stringify(l))}}
+let hist=JSON.parse(localStorage.getItem("issueHist")||"{}");
 /** A single action: fix:"" means no action (informational only). */
 const one=(fix,btn,steps)=>fix?[{fix,btn,steps}]:[];
 function build(d){
   const L=[];
-  arr(d.threats).forEach(t=>L.push({id:"t"+t.name,area:"Threats",sev:"crit",pts:25,title:"Virus found: "+esc(t.name),why:"Windows Defender says this threat is active on your PC.",btns:one("scan","Clean it",["Runs a quick scan","Defender removes or isolates what it finds"])}));
-  arr(d.procs).forEach(p=>L.push({id:"p"+p.pid,area:"Threats",sev:"crit",pts:20,title:"Suspicious program running: "+esc(p.name),why:esc(p.why)+".",btns:one("kill:"+p.pid,"Stop it",["Stops this program right now","Nothing else on your PC is touched"])}));
-  arr(d.conn).forEach(c=>L.push({id:"c"+c.ip+c.port,area:"Threats",sev:"crit",pts:15,title:"Your PC is talking to a suspicious server",why:`${esc(c.proc)} is connected to ${esc(c.ip)} on port ${c.port}.`,btns:one("block:"+c.ip,"Block it",["Blocks all outgoing traffic to that address","Windows will ask for your permission"])}));
-  arr(d.inbound).forEach(c=>L.push({id:"i"+c.ip+c.port,area:"Threats",sev:"crit",pts:20,title:"Someone from the internet is connected to your PC",why:`${esc(c.ip)} is connected through port ${c.port}, which is used for remote access.`,btns:one("block:"+c.ip,"Block them",["Blocks that address","Windows will ask for your permission"])}));
+  arr(d.threats).forEach(t=>{const id="t"+t.name;L.push({id,area:"Threats",sev:"crit",pts:25,title:"Virus found: "+esc(t.name),why:"Windows Defender says this threat is active on your PC.",raw:t,evidence:t.evidence,btns:one("scan","Clean it",["Runs a quick scan","Defender removes or isolates what it finds"])})});
+  arr(d.procs).forEach(p=>{const tk="proc:"+(p.path||p.name);if(isTrusted(tk))return;L.push({id:"p"+p.pid,area:"Threats",sev:"crit",pts:20,title:"Suspicious program running: "+esc(p.name),why:esc(p.why)+".",raw:p,evidence:p.evidence,trustKey:tk,btns:one("kill:"+p.pid,"Stop it",["Stops this program right now","Nothing else on your PC is touched"])})});
+  arr(d.conn).forEach(c=>{const tk="ip:"+c.ip;if(isTrusted(tk))return;L.push({id:"c"+c.ip+c.port,area:"Threats",sev:"crit",pts:15,title:"Your PC is talking to a suspicious server",why:`${esc(c.proc)} is connected to ${esc(c.ip)} on port ${c.port}.`,raw:c,evidence:c.evidence,trustKey:tk,btns:one("block:"+c.ip,"Block it",["Blocks all outgoing traffic to that address","Windows will ask for your permission"])})});
+  arr(d.inbound).forEach(c=>{const tk="ip:"+c.ip;if(isTrusted(tk))return;L.push({id:"i"+c.ip+c.port,area:"Threats",sev:"crit",pts:20,title:"Someone from the internet is connected to your PC",why:`${esc(c.ip)} is connected through port ${c.port}, which is used for remote access.`,raw:c,evidence:c.evidence,trustKey:tk,btns:one("block:"+c.ip,"Block them",["Blocks that address","Windows will ask for your permission"])})});
   arr(d.alerts).filter(a=>a.key.startsWith("net:")).forEach(a=>{
     const crit=a.sev==="crit",ip=a.key.split(":")[2]||"";
-    let btns;
+    let btns,trustKey=null;
     if(a.key.startsWith("net:arp")){
       btns=one("disconnect","Disconnect",["Disconnects this PC from the Wi-Fi right now","Reconnect later, or use another network"]);
     }else if(a.key.startsWith("net:scan:")||a.key.startsWith("net:brute:")){
+      if(isTrusted("ip:"+ip))return;
+      trustKey="ip:"+ip;
       btns=one("blockin:"+ip,"Block them",[`Blocks ${esc(ip)} from reaching or being reached by this PC`,"Windows will ask for your permission"]);
     }else if(a.key.startsWith("net:gwchg")||a.key.startsWith("net:dns")){
       btns=one("rehome","It's fine",["Treats the current router as your normal one","Only do this if you changed or reset your router"]);
     }else{ btns=[]; }
-    L.push({id:a.key,area:"Network",sev:crit?"crit":a.sev==="high"?"high":"med",pts:crit?20:a.sev==="high"?10:5,title:esc(a.title),why:esc(a.why),btns})});
+    L.push({id:a.key,area:"Network",sev:crit?"crit":a.sev==="high"?"high":"med",pts:crit?20:a.sev==="high"?10:5,title:esc(a.title),why:esc(a.why),raw:a,evidence:a.evidence,trustKey,btns})});
   if(S.net&&!S.home.gw)L.push({id:"sethome",area:"Network",sev:"med",pts:0,title:"Tell Harbor which Wi-Fi is your home",why:"So it can spot a changed router and warn you on public Wi-Fi.",btns:one("rehome","Use this Wi-Fi",["Remembers the Wi-Fi you are on now as your home network","Only do this while connected to your home Wi-Fi"])});
   if(arr(d.firewall).length)L.push({id:"fw",area:"Device",sev:"high",pts:14,title:"Your firewall is off",why:"Strangers on public Wi-Fi could reach your PC.",btns:one("firewall","Fix it",["Turns on Windows Firewall for all networks","Your apps keep working as usual"])});
   if(d.defender&&d.defender.ok&&!d.defender.rt)L.push({id:"rt",area:"Device",sev:"high",pts:14,title:"Virus protection is switched off",why:"Nothing is watching for viruses right now.",btns:one("defender","Fix it",["Turns real-time protection back on"])});
@@ -185,9 +218,43 @@ function build(d){
       ]}))}
   return L;
 }
+/** A short, plain-English "what happened" story for the investigate panel. Network-level
+ *  alerts already carry a good explanation in `why`, built server-side; device/process/
+ *  connection alerts get a richer narrative here from their structured details. */
+function story(i){
+  const r=i.raw||{};
+  if(i.id[0]==="t")return `Windows Defender flagged <b>${esc(r.name)}</b> as an active threat on this PC. Antivirus software recognizes it from a database of known malware signatures — this isn't a guess, it's a match.`;
+  if(i.id[0]==="p")return `<b>${esc(r.name)}</b> (process ${r.pid}) was started by <b>${esc(r.parentName)}</b> (process ${r.parentPid}). ${esc(r.why)}. Programs that hide what they're doing like this are a common first step in installing malware without being noticed.`;
+  if(i.id[0]==="c")return `<b>${esc(r.proc)}</b> (process ${r.pid})${r.path?", running from "+esc(r.path):""}, opened a connection out to <b>${esc(r.ip)}:${r.port}</b>. That port is commonly used by remote-access tools attackers use to control an infected PC from afar.`;
+  if(i.id[0]==="i")return `A device at <b>${esc(r.ip)}</b>, from outside your network, connected in to this PC through port ${r.port} — a door normally used for remote access. If you didn't set this up yourself, someone may be trying to reach your PC directly from the internet.`;
+  return esc(i.why);
+}
+function chain(i){
+  const r=i.raw||{};
+  if(i.id[0]==="p")return [esc(r.parentName)+" (PID "+r.parentPid+")",esc(r.name)+" (PID "+r.pid+")"];
+  if(i.id[0]==="c")return [esc(r.proc)+" (PID "+r.pid+")",esc(r.ip)+":"+r.port];
+  if(i.id[0]==="i")return [esc(r.ip)+":"+r.port,"This PC"];
+  return null;
+}
+function fmtT(ms){return new Date(ms).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"})}
+function trackHist(list){
+  const now=Date.now();
+  list.forEach(i=>{if(!hist[i.id])hist[i.id]={first:now,last:now,count:1};else{hist[i.id].last=now;hist[i.id].count++}});
+  const cutoff=now-86400000;
+  Object.keys(hist).forEach(k=>{if(hist[k].last<cutoff)delete hist[k]});
+  localStorage.setItem("issueHist",JSON.stringify(hist));
+}
 const score=()=>Math.max(0,100-issues.reduce((a,i)=>a+i.pts,0));
 const color=s=>s>=80?"var(--good)":s>=55?"var(--warn)":"var(--bad)";
-let seenKeys=new Set();
+let seenKeys=new Set(),scoreHist=JSON.parse(sessionStorage.getItem("scoreHist")||"[]"),openIds=new Set();
+function pushScore(s){scoreHist.push(s);if(scoreHist.length>40)scoreHist.shift();sessionStorage.setItem("scoreHist",JSON.stringify(scoreHist));drawSpark()}
+function drawSpark(){
+  const w=170,h=26,pad=2;
+  if(scoreHist.length<2){$("spark").innerHTML="";return}
+  const pts=scoreHist.map((v,idx)=>{const x=pad+idx*(w-2*pad)/(scoreHist.length-1);const y=h-pad-(v/100)*(h-2*pad);return x.toFixed(1)+","+y.toFixed(1)}).join(" ");
+  const last=scoreHist[scoreHist.length-1],c=last>=80?"var(--good)":last>=55?"var(--warn)":"var(--bad)";
+  $("spark").innerHTML=`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><polyline points="${pts}" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
 function logFeed(){
   const now=new Date();
   issues.filter(i=>i.pts>0).forEach(i=>{
@@ -202,6 +269,24 @@ function logFeed(){
   const sevColor=s=>s==="crit"?"var(--bad)":s==="high"?"var(--warn)":"var(--good)";
   $("feed").innerHTML=feed.length?feed.map(f=>`<div class="row"><span class="t">${f.t}</span><span class="sev" style="background:${sevColor(f.sev)}"></span><span class="m">${f.m}</span></div>`).join(""):`<div class="empty">No events yet. Harbor is watching.</div>`;
 }
+function issueCard(i){
+  const open=openIds.has(i.id);
+  const btns=i.btns.map((b,idx)=>`<button class="fix${idx>0?" secondary":""}" data-id="${esc(i.id)}" data-idx="${idx}">${esc(b.btn)}</button>`).join("");
+  let panel="";
+  if(i.evidence||i.raw){
+    const c=chain(i);
+    const h=hist[i.id];
+    panel=`<div class="panel" ${open?"":"hidden"}>
+      <div class="story">${story(i)}</div>
+      ${c?`<div class="chain"><span class="box">${c[0]}</span><span class="arrow">→</span><span class="box">${c[1]}</span></div>`:""}
+      ${i.evidence?`<details class="tech"${open?" open":""}><summary>Technical details</summary><div class="evid">${i.evidence.map(e=>esc(e)).join("<br>")}</div></details>`:""}
+      ${h?`<div class="tl">First seen ${fmtT(h.first)} · Last seen ${fmtT(h.last)} · Checked positive ${h.count}×</div>`:""}
+      ${i.trustKey?`<div class="trustrow"><button class="fix secondary" data-trust="${esc(i.trustKey)}">I recognize this — stop warning me</button></div>`:""}
+    </div>`;
+  }
+  const inv=(i.evidence||i.raw)?`<button class="inv" data-inv="${esc(i.id)}"><span class="car">▸</span>${open?"Hide details":"Investigate"}</button>`:"";
+  return `<div class="issue ${i.sev}" data-open="${open}"><div class="row1"><div class="t"><h3>${i.title}</h3><p>${i.why}</p>${inv}</div><div class="btnrow">${btns}</div></div>${panel}</div>`;
+}
 function render(){
   const s=score(),crit=issues.some(i=>i.sev==="crit"),n=issues.filter(i=>i.pts>0).length;
   $("hero").classList.toggle("crit",crit);
@@ -209,19 +294,27 @@ function render(){
   $("arc").style.strokeDashoffset=540.4*(1-s/100);$("arc").style.stroke=crit?"var(--bad)":color(s);
   const from=+$("score").textContent,t0=performance.now();
   (function f(t){const p=Math.min(1,(t-t0)/700);$("score").textContent=Math.round(from+(s-from)*p);if(p<1)requestAnimationFrame(f)})(t0);
+  pushScore(s);
   $("headline").textContent=crit?"Possible attack or virus":s>=90?"You're well protected":"A few things need attention";
   $("sub").textContent=crit?"Something dangerous is happening right now. Use the red buttons below to stop it.":n?`No active threats found. ${n} thing${n>1?"s":""} can be improved in a tap.`:"No threats found and nothing to fix. Harbor keeps watching in the background.";
-  const cnt=a=>issues.filter(i=>i.area===a).length,card=(t,c,bad)=>`<div class="area"><strong><i style="background:${bad?"var(--bad)":c?"var(--warn)":"var(--good)"}"></i>${t}</strong><span>${c?c+" to look at":"All good"}</span></div>`;
-  $("areas").innerHTML=card("Live threats",cnt("Threats"),cnt("Threats"))+card("My PC",cnt("Device"))+card("Home Wi-Fi",cnt("Network"),issues.some(i=>i.area==="Network"&&i.sev==="crit"))+`<div class="area"><strong><i style="background:var(--line)"></i>Accounts</strong><span>Coming soon</span></div>`;
+  const cnt=a=>issues.filter(i=>i.area===a).length,card=(f,t,c,bad)=>`<button class="area" data-f="${f}"><strong><i style="background:${bad?"var(--bad)":c?"var(--warn)":"var(--good)"}"></i>${t}</strong><span>${c?c+" to look at":"All good"}</span></button>`;
+  $("areas").innerHTML=card("Threats","Live threats",cnt("Threats"),cnt("Threats"))+card("Device","My PC",cnt("Device"))+card("Network","Home Wi-Fi",cnt("Network"),issues.some(i=>i.area==="Network"&&i.sev==="crit"))+`<button class="area" data-f="Accounts"><strong><i style="background:var(--line)"></i>Accounts</strong><span>Coming soon</span></button>`;
+  document.querySelectorAll(".area[data-f]").forEach(b=>b.onclick=()=>selectFilter(b.dataset.f));
+  $("cntall").textContent=n;$("cntall").classList.toggle("bad",crit);
+  ["Threats","Device","Network"].forEach(a=>{const c=cnt(a);$("cnt"+a).textContent=c;$("cnt"+a).classList.toggle("bad",issues.some(i=>i.area===a&&i.sev==="crit"))});
   const list=issues.filter(i=>filter==="all"||i.area===filter).sort((a,b)=>(b.sev==="crit")-(a.sev==="crit"));
-  $("list").innerHTML=list.length?list.map(i=>`<div class="issue ${i.sev}"><div class="t"><h3>${i.title}</h3><p>${i.why}</p></div><div class="btnrow">${i.btns.map((b,idx)=>`<button class="fix${idx>0?" secondary":""}" data-id="${esc(i.id)}" data-idx="${idx}">${esc(b.btn)}</button>`).join("")}</div></div>`).join(""):`<div class="done"><b>All clear</b>Nothing to fix here right now.</div>`;
+  trackHist(issues.filter(i=>i.pts>0));
+  $("list").innerHTML=list.length?list.map(issueCard).join(""):`<div class="done"><b>All clear</b>Nothing to fix here right now.</div>`;
   document.querySelectorAll(".fix[data-id]").forEach(b=>b.onclick=()=>{
     const iss=issues.find(x=>x.id===b.dataset.id);const bt=iss.btns[+b.dataset.idx];
     cur={...iss,...bt};
     $("dT").textContent=cur.title.replace(/&amp;/g,"&");$("dP").textContent="Here is exactly what will change:";$("dL").innerHTML=cur.steps.map(x=>`<li>${x}</li>`).join("");$("yes").textContent=cur.btn;$("dlg").showModal()
   });
+  document.querySelectorAll("[data-inv]").forEach(b=>b.onclick=()=>{const id=b.dataset.inv;if(openIds.has(id))openIds.delete(id);else openIds.add(id);render()});
+  document.querySelectorAll("[data-trust]").forEach(b=>b.onclick=()=>{addTrust(b.dataset.trust);issues=build(data);render();toast("Got it — you won't be warned about this again")});
   logFeed();
 }
+function selectFilter(f){filter=f;document.querySelectorAll("nav button[data-f]").forEach(x=>x.toggleAttribute("aria-current",x.dataset.f===f));$("listTitle").textContent=f==="all"?"What to look at":"What to look at here";render()}
 function toast(m,keep){$("tMsg").textContent=m;$("toast").classList.add("on");clearTimeout(window.tt);if(!keep)window.tt=setTimeout(()=>$("toast").classList.remove("on"),4000)}
 function apply(raw){try{const d=typeof raw==="string"?JSON.parse(raw):raw;data={...data,...d};issues=build(data);render();
   const t=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});$("live").textContent=(data.away?"Away from your home Wi-Fi · ":"Watching live · ")+"checked "+t}catch(e){$("live").textContent="Could not read scan: "+e}}
@@ -239,7 +332,7 @@ $("yes").onclick=async()=>{$("dlg").close();const i=cur;
   refresh(true)};
 $("no").onclick=()=>$("dlg").close();
 $("rescan").onclick=()=>refresh(true);
-document.querySelectorAll("nav button[data-f]").forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll("nav button").forEach(x=>x.removeAttribute("aria-current"));b.setAttribute("aria-current","true");$("listTitle").textContent=filter==="all"?"What to look at":"What to look at here";render()});
+document.querySelectorAll("nav button[data-f]").forEach(b=>b.onclick=()=>selectFilter(b.dataset.f));
 function showHome(){$("homeMsg").textContent=S.home.gw?("Home network: "+(S.home.ssid||"wired connection")):"Home network: not set yet"}
 function showTopic(){const on=$("c_push").checked;$("topicBox").style.display=on?"block":"none";if(on&&!S.topic)S.topic="harbor-"+[...crypto.getRandomValues(new Uint8Array(8))].map(b=>b.toString(16).padStart(2,"0")).join("");$("topic").textContent=S.topic}
 function openSet(first){$("setTitle").textContent=first?"Welcome to Harbor":"Settings";$("setCancel").style.display=first?"none":"";
